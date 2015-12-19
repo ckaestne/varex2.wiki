@@ -22,3 +22,10 @@ I am a big fan of differential testing against a brute-force execution of an unm
 
 Many tests in the `phptest` subproject are broken currently, due to the incomplete refactorings. Continuous integration using [Travis-CI](http://www.travis-ci.org) uses only the tests in `quercus`. Tests ignored in the `phptest` subproject were not passing originally in the original quercus and are not expected to work even after a correct refactoring.
 
+## Value, Var, EnvVar
+
+The original Quercus interpreter intermixed values and variables. `Var`, representing a memory address with a value, was a subclass of `Value` pointing to another value. To make the interpreter variational, it was necessary to allow variables to point to different values in different configurations. That means, many operations on variables would return variational values. Inheriting from values would mean that also operations on values would be variational, possibly with atomic (nonvariational) values being a special kind of values. 
+
+The current design has split `Var` and `Value` as separate constructs, implementing a new shared interface `ValueOrVar` to allow to refer both of them together. A `Var` can point to different values in different configurations, whereas `Value` is always atomic (except for arrays, objects, and possibly later strings, that may have some variational inner structure).
+
+In addition, class `EnvVar` represents a place in memory that may refer to different variables in different configurations. An environment maps names to `EnvVar` objects in a nonvariational fashion (the variation is in `EnvVar`). It is possible to assign values to an `EnvVar`, thus updating the variables, or to assign variables, thus replacing the variables. Test suite `VEnvVarImplTest` tests typical operations.
