@@ -12,7 +12,7 @@ There are three modes how a library function can be called:
   * By default (without any extra annotations) library functions are called with plain parameters and return plain results. If one attempts to call them with variational values, a runtime exception is thrown and one of the first two strategies is needed to lift the function.
 
 
-To lift library functions, add the `@VVariational` annotation, a `FeatureExpr ctx` parameter (as first parameter or second if `Env env` is the first) and rewrite all types from `T` to `V<? extends T>`. In addition @VParamType annotations are needed unfortunately, such that the system can translate types correctly despite Java's type erasure.
+To lift library functions, add the `@VVariational` annotation, a `FeatureExpr ctx` parameter and rewrite *all* types from `T` to `V<? extends T>`. In addition @VParamType annotations are needed unfortunately, such that the system can translate types correctly despite Java's type erasure. The context parameter is optional (just as the environment parameter) and will be provided by the system if the function has it. The context parameter must be the first parameter of the function after the environment parameter, or the first parameter overall if no environment parameter is used.
 
 For example 
 
