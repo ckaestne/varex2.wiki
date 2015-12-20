@@ -25,8 +25,8 @@ should can be lifted as
 ```java
     @VVariational
     public @VParamType(Value.class) V<? extends Value> foo(
-                                 FeatureExpr ctx,
-                                 @VParamType(StringValue.class) V<? extends StringValue> value)
+        FeatureExpr ctx,
+        @VParamType(StringValue.class) V<? extends StringValue> value)
 ```
 
 while the function body, of course, needs to be lifted as well with the common `vmap` and `vflatMap` operations. 
