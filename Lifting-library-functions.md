@@ -17,17 +17,16 @@ To lift library functions, add the `@VVariational` annotation, a `FeatureExpr ct
 For example 
 
 ```java
-    public Value array_copy_recursive(Value value)
+    public Value foo(StringValue value)
 ```
 
 should can be lifted as
 
 ```java
     @VVariational
-    @VParamType(Value.class)
-    public V<? extends Value> array_copy_recursive(
+    public @VParamType(Value.class) V<? extends Value> foo(
                                  FeatureExpr ctx,
-                                 @VParamType(Value.class) V<? extends Value> value)
+                                 @VParamType(StringValue.class) V<? extends StringValue> value)
 ```
 
 while the function body, of course, needs to be lifted as well with the common `vmap` and `vflatMap` operations. 
