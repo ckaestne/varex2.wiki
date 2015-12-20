@@ -29,3 +29,8 @@ The original Quercus interpreter intermixed values and variables. `Var`, represe
 The current design has split `Var` and `Value` as separate constructs, implementing a new shared interface `ValueOrVar` to allow to refer both of them together. A `Var` can point to different values in different configurations, whereas `Value` is always atomic (arrays, objects, and possibly later strings, have some variational inner structure, but the actual object, array, or string is only a single value).
 
 In addition, class `EnvVar` represents a place in memory that may refer to different variables in different configurations. An environment maps names to `EnvVar` objects in a nonvariational fashion (the variation is in `EnvVar`). It is possible to assign values to an `EnvVar`, thus updating the variables, or to assign variables, thus replacing the variables. Test suite `VEnvVarImplTest` tests typical operations.
+
+## Other
+
+ * [Other branches in this repository](https://github.com/ckaestne/quercus/wiki/Branches)
+ * [Lifting library functions](https://github.com/ckaestne/quercus/wiki/Lifting-library-functions)
