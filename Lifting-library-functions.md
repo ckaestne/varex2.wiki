@@ -36,4 +36,4 @@ if it can be called repeatedly or as
         @VParamType(StringValue.class) V<? extends StringValue> value)
 ```
 
-while the function body, of course, needs to be lifted as well with the common `vmap` and `vflatMap` operations. 
+while the function body in the latter case needs to be lifted as well with the common `vmap` and `vflatMap` operations, of course. 
