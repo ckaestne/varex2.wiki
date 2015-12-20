@@ -5,9 +5,14 @@ in a module class that corresponds to a PHP function call based on reflection. I
 to configure that translation.
 
 We have extended that translation mechanism to enable lifting of library functions.
+There are three modes how a library function can be called:
+
+  * Lifted variational library functions are marked with the `@VVariational` annotation and receive variational parameters (all parameters!) and return variational results. They are fully implemented in a variational style.
+  * Side-effect-free library functions may simply be called multiple times. That is, they do not need to be lifted, but can be lifted to enable more efficient implementations. For a function marked with annotation `@VSideeffectFree`, the system will call this function with plain values for combination of inputs and aggregate the plain results into a corresponding variational result.
+  * By default (without any extra annotations) library functions are called with plain parameters and return plain results. If one attempts to call them with variational values, a runtime exception is thrown and one of the first two strategies is needed to lift the function.
 
 
-To lift library functions, add the `@VVariational` annotation, a `FeatureExpr ctx` parameter (as first parameter or second if `Env env` is the first) and rewrite all types from `T` to `V<? extends T>`. In addition @VParamType annotations are needed unfortunately.
+To lift library functions, add the `@VVariational` annotation, a `FeatureExpr ctx` parameter (as first parameter or second if `Env env` is the first) and rewrite all types from `T` to `V<? extends T>`. In addition @VParamType annotations are needed unfortunately, such that the system can translate types correctly despite Java's type erasure.
 
 For example 
 
@@ -25,4 +30,4 @@ should can be lifted as
                                  @VParamType(Value.class) V<? extends Value> value)
 ```
 
-while the function body, of course, needs to be lifted as well with the common `vmap` and `vflatMap` operations. Dealing with conditional entries `ArrayValueImpl.foldRight` might be a very useful function.
+while the function body, of course, needs to be lifted as well with the common `vmap` and `vflatMap` operations. 
