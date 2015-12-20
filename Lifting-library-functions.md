@@ -23,6 +23,13 @@ For example
 should can be lifted as
 
 ```java
+    @VSideeffectFree
+    public Value foo(StringValue value)
+````
+
+if it can be called repeatedly or as
+
+```java
     @VVariational
     public @VParamType(Value.class) V<? extends Value> foo(
         FeatureExpr ctx,
